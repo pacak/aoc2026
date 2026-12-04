@@ -7,5 +7,5 @@ Attempts to solve AOC 2026
 5. Iterators my beloved
 6. Solution: parser + generator. The goal is to
    be able to reuse as much of existing code from part 1 in part 2,
-   if it makes things slower - so be it.
+   without rewriting existing code. if it makes things slower - so be it.
 7. I'll probably stop if problems become too obnoxious
