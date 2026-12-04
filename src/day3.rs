@@ -66,6 +66,29 @@ fn part2(input: &Grid<bool>) -> usize {
     cnt
 }
 
+#[aoc(day3, part2, smarter)]
+fn smarter(input: &Grid<bool>) -> usize {
+    let trees = input
+        .indexed_iter()
+        .filter_map(|((y, x), tree)| tree.then_some((y as i32, x as i32)))
+        .collect::<Vec<_>>();
+
+    let mut cnt = 0;
+    for (c, (y0, x0)) in trees.iter().enumerate() {
+        for (y1, x1) in &trees[c + 1..] {
+            let dx = x1 - x0;
+            let dy = y1 - y0;
+
+            if let Some(true) = input.get(y0 + dy + dx, x0 + dx - dy)
+                && let Some(true) = input.get(y0 + dx, x0 - dy)
+            {
+                cnt += 1;
+            }
+        }
+    }
+    cnt / 2 // each square is double counted
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -105,6 +128,7 @@ mod tests {
         const SIZES: &[usize] = &[1, 1, 1, 1, 6, 6, 5, 196];
         for (m, s) in std::iter::zip(INPUTS2, SIZES) {
             assert_eq!(part2(&parse(m)), *s, "while parsing {m:?}");
+            assert_eq!(smarter(&parse(m)), *s, "while parsing {m:?}");
         }
     }
 }
