@@ -39,7 +39,7 @@ fn parse(input: &str) -> Vec<Barcode> {
 fn fits(period: usize, input: &[Option<Line>]) -> bool {
     (0..period).all(|p| {
         let mut xs = input.iter().skip(p).step_by(period).flatten();
-        let Some(known) = xs.clone().next() else {
+        let Some(known) = xs.next() else {
             return true;
         };
         xs.all(|x| x == known)
