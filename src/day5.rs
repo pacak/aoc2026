@@ -88,6 +88,18 @@ fn part2(input: &[Button]) -> usize {
     cur.into_iter().sum()
 }
 
+#[aoc(day5, part2, pf)]
+fn part2_pf(buttons: &[Button]) -> usize {
+    use pathfinding::directed::bfs::bfs_reach;
+    bfs_reach(0, |&v| {
+        buttons.iter().filter_map(move |button| {
+            let next = eval(v, button);
+            (next < 10000).then_some(next)
+        })
+    })
+    .sum()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
