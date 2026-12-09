@@ -10,3 +10,4 @@ grid = "1.0.1"
 ndarray = "0.17.2"
 ndarray-linalg = { version = "0.18.1", features = ["openblas-system"] }
 pathfinding = "4.17.0"
+z3 = { version = "0.25.0", features = ["vendored"] }
